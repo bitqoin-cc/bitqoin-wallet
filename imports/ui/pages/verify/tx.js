@@ -4,7 +4,7 @@ import { FlowRouter } from 'meteor/ostrio:flow-router-extra'
 import './tx.html'
 
 const TX_ID_HEX_REGEX = /^[a-f0-9]{64}$/i
-const PUBLIC_EXPLORER_TX_BASE_URL = 'https://explorer.theqrl.org/tx/'
+const PUBLIC_EXPLORER_TX_BASE_URL = 'https://bitqoin.cc/tx/'
 
 const resolveUsdAmount = () => {
   const txhash = Session.get('txhash')
