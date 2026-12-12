@@ -10,10 +10,8 @@ RUN curl -sL "https://install.meteor.com/?release=3.6.1" | sh
 ENV PATH="/root/.meteor:${PATH}"
 
 WORKDIR /app
-COPY package*.json ./
-RUN npm ci
-
 COPY . .
+RUN npm ci
 RUN meteor build --directory /build --server-only --allow-superuser
 
 # Stage 2: Lightweight Node.js runtime
