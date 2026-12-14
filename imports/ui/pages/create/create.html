@@ -7,7 +7,7 @@
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
     </svg>
   </div>
-  <h1 class="text-2xl font-bold text-base-content">Create Wallet</h1>
+  <h1 class="text-2xl font-bold text-base-content">Create Quantum-Resistant Wallet</h1>
 </div>
 
 <!-- Main Card -->
@@ -40,7 +40,12 @@
           <p class="text-sm text-base-content/70">Your passphrase must contain at least 8 characters, and contain at least 1 number and 1 letter.</p>
         </div>
 
-        <!-- XMSS Tree Height Select -->
+        <details class="btq-advanced-box mt-2 rounded-lg px-3 py-2">
+          <summary class="cursor-pointer select-none text-xs font-medium text-base-content/70 hover:text-primary">
+            Advanced options (safe to leave as is)
+          </summary>
+          <div class="mt-3 space-y-3">
+            <!-- XMSS Tree Height Select -->
         <fieldset class="fieldset w-full mb-0">
           <legend class="fieldset-legend">XMSS Tree Height</legend>
           <select id="xmssHeight" class="select w-full bg-base-100">
@@ -62,11 +67,13 @@
             <option value="SHA2_256">SHA2_256</option>
           </select>
         </fieldset>
+          </div>
+        </details>
       </div>
 
       <!-- Right Column: Info -->
       <div>
-        <div role="alert" class="alert alert-warning">
+        <div role="alert" class="alert alert-warning btq-info-desktop">
           <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
@@ -77,6 +84,20 @@
             <p class="text-sm mt-2">By default, XMSS Tree height of 10 provides 1024 One Time Signatures. Larger heights take longer to generate.</p>
           </div>
         </div>
+
+        <details class="btq-info-mobile rounded-lg px-3 py-2">
+          <summary class="flex items-center gap-2 cursor-pointer select-none text-xs font-medium text-base-content/85">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <span>Important: Passphrase &amp; backup info</span>
+          </summary>
+          <div class="mt-2 space-y-1.5 text-xs text-base-content/75 leading-relaxed">
+            <p>This passphrase encrypts your wallet file, address, hexseed, and mnemonic phrase.</p>
+            <p>You will need both this passphrase and your wallet file to unlock your wallet later.</p>
+            <p>Default XMSS Tree height of 10 provides 1,024 One Time Signatures.</p>
+          </div>
+        </details>
       </div>
     </div>
 

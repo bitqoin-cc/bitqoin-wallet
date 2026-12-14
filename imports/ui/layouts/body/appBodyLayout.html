@@ -146,17 +146,19 @@
     <!-- Main Content Area -->
     <div class="wallet-content drawer-content flex flex-col">
       <!-- Top Navbar (mobile) -->
-      <div class="wallet-mobile-bar navbar sticky top-0 z-30 lg:hidden">
+      <div class="wallet-mobile-bar navbar sticky top-0 z-30 lg:hidden btq-mobile-header">
         <div class="flex-none">
           <label for="wallet-drawer" class="btn btn-square btn-ghost" aria-label="Open wallet navigation">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="size-5 shrink-0 stroke-current" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-base-content" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
           </label>
         </div>
         <div class="flex-1">
-          <a href="/" class="btn btn-ghost text-xl" aria-label="Homepage">
-            <img src="/img/logo.png" class="h-8 w-8 rounded-md object-contain" alt="Bitqoin" />
+          <a href="/" class="wallet-brand-lockup" aria-label="Homepage">
+            <img src="/img/logo.png?v=4" class="btq-anchor-logo" alt="Bitqoin" decoding="async" />
+            <span class="btq-anchor-wordmark">Bit<svg class="btq-anchor-q" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M 13.24 18.11 A 7.4 7.4 0 1 1 18.31 13.04" stroke="#FFFFFF" stroke-width="3.1" stroke-linecap="butt" /><line x1="12.4" y1="12.2" x2="20.6" y2="20.4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="butt" /></svg>oin</span>
           </a>
         </div>
         <div class="flex-none">
@@ -232,64 +234,80 @@
 
       </main>
 
-      <!-- Footer -->
-      <footer class="site-footer">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9">
-          <div class="site-footer-grid">
-            <section class="site-footer-brand">
-              <a href="/" class="site-footer-logo-wrap">
-                <img class="h-8 w-8 rounded-md object-contain" src="/img/logo.png" alt="Bitqoin Wallet" />
-                <span class="site-footer-brand-title">Bitqoin Wallet</span>
-              </a>
-              <!-- <p class="site-footer-brand-copy">
-                Quantum Resistant Ledger wallet for secure cryptocurrency management.
-              </p> -->
-              <p class="site-footer-meta">
-                Version {{qrlWalletVersion}} · MIT License
-              </p>
-            </section>
+      <!-- Minimal Desktop Footer (matches bitqoin.cc) -->
+      <footer class="btq-desktop-footer" aria-label="Verification and Navigation">
+        <div class="btq-desktop-footer-inner">
+          <nav class="btq-footer-row" aria-label="Ecosystem Navigation">
+            <a href="https://bitqoin.cc/#token" target="_blank" rel="noopener noreferrer" class="btq-footer-link">BTQ</a>
+            <span class="btq-footer-sep" aria-hidden="true">·</span>
+            <a href="https://bitqoin.cc/#docs" target="_blank" rel="noopener noreferrer" class="btq-footer-link">Docs</a>
+            <span class="btq-footer-sep" aria-hidden="true">·</span>
+            <a href="https://bitqoin.cc/#faq" target="_blank" rel="noopener noreferrer" class="btq-footer-link">FAQ</a>
+            <span class="btq-footer-sep" aria-hidden="true">·</span>
+            <a href="https://bitqoin.cc/#news" target="_blank" rel="noopener noreferrer" class="btq-footer-link">News</a>
+            <span class="btq-footer-sep" aria-hidden="true">·</span>
+            <a href="https://bitqoin.cc/#about" target="_blank" rel="noopener noreferrer" class="btq-footer-link">About</a>
+            <span class="btq-footer-sep" aria-hidden="true">·</span>
+            <a href="https://bitqoin.cc/#contact" target="_blank" rel="noopener noreferrer" class="btq-footer-link">Contact</a>
+            <span class="btq-footer-sep" aria-hidden="true">·</span>
+            <a href="https://github.com/bitqoin-cc" target="_blank" rel="noopener noreferrer" class="btq-footer-github" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+              </svg>
+            </a>
+          </nav>
 
-            <nav class="site-footer-nav" aria-label="Ecosystem links">
-              <h4 class="site-footer-heading">Ecosystem</h4>
-              <div class="site-footer-links">
-                <a href="https://bitqoin.cc/" target="_blank" rel="noopener noreferrer" class="site-footer-link site-footer-link-underline">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                  </svg>
-                  <span>bitqoin.cc</span>
-                </a>
-                <a href="{{nodeExplorerUrl}}" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" class="site-footer-link site-footer-link-underline">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                  </svg>
-                  <span>Block Explorer</span>
-                </a>
-                <a href="https://github.com/bitqoin-cc" target="_blank" rel="noopener noreferrer" class="site-footer-link site-footer-link-underline">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="size-4 shrink-0 fill-current" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                  </svg>
-                  <span>GitHub</span>
-                </a>
-              </div>
-            </nav>
+          <div class="btq-footer-token-row" aria-label="Official Bitqoin Token ID">
+            <span>Asset ID</span>
+            <a href="https://explorer.bitqoin.cc" target="_blank" rel="noopener noreferrer" class="btq-footer-token-id" title="View BTQ Token on Bitqoin Explorer">359d31…bf7640</a>
+            <button
+              type="button"
+              class="btq-footer-copy-btn"
+              aria-label="Copy full Bitqoin Token ID"
+              onclick="navigator.clipboard.writeText('359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640');var b=this;b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy';},1800);"
+            >Copy</button>
           </div>
 
-          <div class="site-footer-bottom">
-            <p class="site-footer-meta">© 2026 bitqoin.cc</p>
-            <div class="site-footer-utility">
-              <a href="https://github.com/bitqoin-cc/blob/master/LICENSE" target="_blank" rel="noopener noreferrer" class="site-footer-utility-link">
-                License
-              </a>
-              <a href="https://github.com/bitqoin-cc/issues" target="_blank" rel="noopener noreferrer" class="site-footer-utility-link">
-                Issues
-              </a>
-              <a href="https://docs.theqrl.org/" target="_blank" rel="noopener noreferrer" class="site-footer-utility-link">
-                Docs
-              </a>
-            </div>
-          </div>
+          <p class="btq-footer-notice">
+            Official Bitqoin (BTQ) runs exclusively on Quantum Resistant Ledger Mainnet (valid addresses start with <code>Q</code>).
+          </p>
         </div>
       </footer>
+
+      <!-- Mobile Bottom Navigation Dock (matches bitqoin.cc) -->
+      <nav class="btq-mobile-tab-bar" aria-label="Primary Navigation">
+        <a class="btq-mobile-tab active" href="/" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.75 4.5 5.75v6.2c0 4.65 3.15 8.85 7.5 10.3 4.35-1.45 7.5-5.65 7.5-10.3v-6.2L12 2.75Z" />
+            <path d="M9.25 12.25 11.2 14.2l3.8-4.2" />
+          </svg>
+          <span>Wallet</span>
+        </a>
+        <a class="btq-mobile-tab" href="https://explorer.bitqoin.cc" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="16.65" y1="16.65" x2="21" y2="21" />
+          </svg>
+          <span>Explorer</span>
+        </a>
+        <a class="btq-mobile-tab" href="https://bitqoin.cc/#docs" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            <line x1="8.5" y1="7" x2="15.5" y2="7" />
+            <line x1="8.5" y1="11" x2="14" y2="11" />
+          </svg>
+          <span>Docs</span>
+        </a>
+        <a class="btq-mobile-tab" href="https://bitqoin.cc/#faq" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.25" />
+            <path d="M9.4 9.25a2.65 2.65 0 0 1 5.15.9c0 1.65-2.55 2.1-2.55 3.6" />
+            <circle cx="12" cy="16.85" r="0.6" fill="currentColor" stroke="none" />
+          </svg>
+          <span>FAQ</span>
+        </a>
+      </nav>
     </div>
     <!-- Sidebar -->
     <div class="drawer-side z-40">
@@ -298,9 +316,8 @@
         <!-- Logo -->
         <div class="wallet-sidebar-brand">
           <a href="/" class="wallet-brand-lockup" aria-label="Homepage">
-            <img src="/img/logo.png" class="h-8 w-8 rounded-md object-contain" alt="Bitqoin" />
-            <span class="wallet-brand-separator" aria-hidden="true"></span>
-            <span class="wallet-brand-product">Bitqoin Wallet</span>
+            <img src="/img/logo.png?v=4" class="btq-anchor-logo" alt="Bitqoin" decoding="async" />
+            <span class="btq-anchor-wordmark">Bit<svg class="btq-anchor-q" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M 13.24 18.11 A 7.4 7.4 0 1 1 18.31 13.04" stroke="#FFFFFF" stroke-width="3.1" stroke-linecap="butt" /><line x1="12.4" y1="12.2" x2="20.6" y2="20.4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="butt" /></svg>oin</span>
           </a>
           <label for="wallet-drawer" class="btn btn-square btn-ghost btn-sm mr-3 shrink-0 lg:hidden" aria-label="Close wallet navigation">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -313,7 +330,7 @@
         <ul class="wallet-nav menu menu-md w-full flex-1 text-base-content">
           <li class="menu-title"><span>Wallet</span></li>
           <li>
-            <a href="https://bitqoin.cc/#btq" target="_blank" rel="noopener noreferrer" class="py-2 font-semibold" style="color: #00F0FF;">
+            <a href="https://bitqoin.cc/#btq" rel="noopener noreferrer" class="py-2 font-semibold" style="color: #00F0FF;">
               <svg xmlns="http://www.w3.org/2000/svg" class="size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3l8 6.5L12 21 4 9.5 12 3z" />
               </svg>
@@ -378,7 +395,7 @@
           </li>
 
           <li>
-            <a href="{{nodeExplorerUrl}}" class="py-2" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">
+            <a href="https://explorer.bitqoin.cc" class="py-2" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">
               <svg xmlns="http://www.w3.org/2000/svg" class="size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>

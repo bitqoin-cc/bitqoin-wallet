@@ -3,12 +3,12 @@
 <!-- Save Reminder Modal -->
 <dialog class="modal" id="saveItModal">
   <div class="modal-box wallet-modal-box">
-    <h3 class="font-bold text-lg">Save your wallet file now!</h3>
+    <h3 class="font-bold text-lg">Save your wallet file in next page!</h3>
     <div role="alert" class="alert alert-warning mt-4">
       <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
       </svg>
-      <p>You must save the details on this page or risk losing funds sent or allocated to this wallet address.</p>
+      <p>You must save the details on the next page or risk losing funds sent or allocated to this wallet address.</p>
     </div>
     <div class="modal-action">
       <button class="btn btn-primary" id="saveItApprove">I understand, I will save the details!</button>
@@ -85,14 +85,14 @@
       </svg>
       <div>
         <h3 class="font-bold">Your Public Address</h3>
-        <p class="text-sm">This is your public QRL address which can be shared with others.</p>
+        <p class="text-sm">This is your public BTQ address which can be shared with others.</p>
       </div>
     </div>
 
-    <!-- QRL Address -->
+    <!-- BTQ Address -->
     <div class="flex flex-col lg:flex-row gap-4 items-start">
       <div class="flex-1">
-        <h2 class="text-lg font-semibold mb-2">QRL Address</h2>
+        <h2 class="text-lg font-semibold mb-2">BTQ Address</h2>
         <div class="bg-base-300 p-4 rounded-lg">
           <p id="newAddress" class="font-mono text-sm break-all text-primary">{{# if bech32}}{{newAddress.addressB32}}{{else}}{{newAddress.address}}{{/if}}</p>
         </div>
@@ -105,7 +105,7 @@
     <hr class="mt-4 mb-4 border-base-300" />
 
     <!-- Security Warning -->
-    <div role="alert" class="alert alert-error mb-3">
+    <div role="alert" class="alert alert-error mb-3 btq-info-desktop">
       <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
       </svg>
@@ -114,6 +114,17 @@
         <p class="text-sm">The details shown below are private, and should never be shared with anyone! You should write these details down, and store them in a secure location to ensure no losses are incurred.</p>
       </div>
     </div>
+    <details class="btq-info-mobile rounded-lg px-3 py-2 mb-3">
+      <summary class="flex items-center gap-2 cursor-pointer select-none text-xs font-medium text-base-content/85">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+        <span>Security Notice: Private keys — never share</span>
+      </summary>
+      <div class="mt-2 text-xs text-base-content/75 leading-relaxed">
+        <p>The details shown below are private and should never be shared with anyone. Write them down and store them in a secure location to ensure no losses are incurred.</p>
+      </div>
+    </details>
 
     <!-- Mnemonic Phrase -->
     <div>
@@ -133,24 +144,24 @@
 
     <!-- Action Buttons -->
     <div class="flex flex-col sm:flex-row gap-4 justify-center">
-      <button id="openWalletButton" class="btn btn-primary btn-md gap-2">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
-        </svg>
-        Open Wallet
-      </button>
-      <button id="saveUnencrypted" class="btn btn-outline btn-error btn-md gap-2">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-        </svg>
-        Save Unencrypted
-      </button>
       <button id="saveEncrypted" class="btn btn-success btn-md gap-2">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
         </svg>
         Save Secure Wallet
       </button>
+      <button id="saveUnencrypted" style="display:none;" class="btn btn-outline btn-error btn-md gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+        Save Unencrypted
+      </button>
+      <a href="https://bitqoin.cc/#btq" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-md gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3l8 6.5L12 21 4 9.5 12 3z" />
+              </svg>
+        Get BTQ
+      </a>
     </div>
   </div>
 </div>
