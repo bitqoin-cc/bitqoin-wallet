@@ -491,8 +491,8 @@ pre,
 
 /* === BTQ FINAL WALLET POLISH === */
 /* 1. Solid black icon fill on the Get BTQ button */
-.wallet-app a[href*="bitqoin.cc"][href*="#btq"].btn-primary svg,
-.wallet-app a[href*="bitqoin.cc"][href*="#btq"].btn-primary svg * {
+.wallet-app a[href*="bitqoin.cc"][href*="#onboarding"].btn-primary svg,
+.wallet-app a[href*="bitqoin.cc"][href*="#onboarding"].btn-primary svg * {
   fill: #000000 !important;
   stroke: #000000 !important;
   color: #000000 !important;
