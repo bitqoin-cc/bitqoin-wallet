@@ -1022,3 +1022,16 @@ pre,
   box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.35) !important;
   outline: none !important;
 }
+
+/* === BTQ FIX DOUBLE BORDER ON FOCUS (PASSPHRASE INPUT) === */
+.wallet-app label.input > input,
+.wallet-app label.input > input:focus,
+.wallet-app label.input > input:focus-visible,
+.wallet-app label.input > input[type="password"],
+.wallet-app label.input > input[type="password"]:focus {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
