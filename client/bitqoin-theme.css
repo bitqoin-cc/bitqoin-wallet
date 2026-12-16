@@ -1005,3 +1005,20 @@ pre,
     margin: 0 !important;
   }
 }
+
+/* === BTQ FIX DOUBLE BORDER ON PASSPHRASE / ICON INPUTS === */
+.wallet-app label.input > input,
+.wallet-app .input > input {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+.wallet-app label.input:focus-within,
+.wallet-app .input:focus-within {
+  border-color: #00f0ff !important;
+  box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.35) !important;
+  outline: none !important;
+}
