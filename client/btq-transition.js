@@ -181,7 +181,7 @@
     }
   }
 
-  function show() {
+  function show(withText) {
     isColdPending = false;
     clearTimers();
     var ov = ensureOverlay();
@@ -190,9 +190,16 @@
       timer = window.setTimeout(hide, SAFETY_MS);
       return;
     }
-    applyPhrase(ov, pickPhrase(false));
+    if (withText) {
+      applyPhrase(ov, pickPhrase(false));
+      ov.classList.add('fx-on');
+    } else {
+      if (ghostEl) ghostEl.textContent = '';
+      if (liveEl) liveEl.textContent = '';
+      ov.setAttribute('aria-hidden', 'false');
+      ov.classList.remove('fx-on');
+    }
     ov.classList.add('is-active');
-    ov.classList.add('fx-on');
     root.classList.add('btq-ov-mounted');
     void ov.offsetWidth;
     timer = window.setTimeout(hide, SAFETY_MS);
@@ -246,6 +253,6 @@
     try { u = new URL(a.href, location.href); } catch (_) { return; }
     if ((u.protocol !== 'http:' && u.protocol !== 'https:') || !HOSTS[u.hostname.toLowerCase()]) return;
     if (u.origin === location.origin && u.pathname === location.pathname && u.search === location.search && u.hash) return;
-    show();
+    show(u.hostname.toLowerCase() === 'wallet.bitqoin.cc');
   });
 })();
