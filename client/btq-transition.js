@@ -108,26 +108,7 @@
 
   function runTyping(phrase) {
     if (!liveEl) return;
-    var reduced =
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
-      liveEl.textContent = phrase;
-      return;
-    }
-    var i = 0;
-    function step() {
-      if (i < phrase.length) {
-        i++;
-        liveEl.textContent = phrase.slice(0, i);
-        if (i < phrase.length) {
-          typeTimer = window.setTimeout(step, CHAR_MS);
-        } else {
-          typeTimer = null;
-        }
-      }
-    }
-    step();
+    liveEl.textContent = phrase;
   }
 
   function hide() {
@@ -140,7 +121,7 @@
     }
   }
 
-  function show() {
+  function show(fixedPhrase) {
     clearTimers();
     var ov = ensureOverlay();
     if (!ov) {
@@ -148,7 +129,7 @@
       timer = window.setTimeout(hide, SAFETY_MS);
       return;
     }
-    var phrase = pickPhrase();
+    var phrase = fixedPhrase || pickPhrase();
     if (ghostEl) ghostEl.textContent = phrase;
     if (liveEl) liveEl.textContent = '';
     ov.classList.remove('fx-on');
@@ -172,7 +153,7 @@
     if (root.classList.contains('btq-ready')) return;
     var ov = ensureOverlay();
     if (!ov || root.classList.contains('btq-ready')) return;
-    show();
+    show(PHRASES[0]);
   }
 
   function dismissWhenReady() {
