@@ -33,4 +33,13 @@
   <link rel="preconnect" href="https://bitqoin.cc" crossorigin>
   <link rel="dns-prefetch" href="https://explorer.bitqoin.cc">
   <link rel="preconnect" href="https://explorer.bitqoin.cc" crossorigin>
+  <link rel="preload" as="image" href="/logo.png?v=3">
+  <style>
+    @keyframes btq-boot-pulse{0%,100%{opacity:1;transform:scale(.97);filter:drop-shadow(0 0 10px rgba(0,240,255,.22))}50%{opacity:1;transform:scale(1.03);filter:drop-shadow(0 0 18px rgba(0,240,255,.48))}}
+    html::before{content:"";position:fixed;inset:0;z-index:2147483646;background:#000;opacity:1;pointer-events:auto;transition:none}
+    html::after{content:"";position:fixed;top:50%;left:50%;width:56px;height:56px;margin:-28px 0 0 -28px;z-index:2147483647;background:url("/logo.png?v=3") center/contain no-repeat;animation:btq-boot-pulse 1.4s ease-in-out infinite;opacity:1;pointer-events:none;transition:none}
+    html.btq-ready::before,html.btq-ready::after{opacity:0;pointer-events:none;transition:opacity 120ms ease}
+    html.btq-ready::after{animation:none}
+    @media(prefers-reduced-motion:reduce){html::after{animation:none;opacity:1}}
+  </style>
 </head>
