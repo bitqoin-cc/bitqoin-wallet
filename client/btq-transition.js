@@ -1,29 +1,102 @@
-/* Boot splash dismissal + cross-subdomain transition overlay (Option B, CSP-safe) */
+/* Boot splash dismissal + cross-subdomain transition overlay (ordered cycle, CSP-safe) */
 (function () {
   var root = document.documentElement;
   var HOSTS = { 'bitqoin.cc': 1, 'explorer.bitqoin.cc': 1, 'wallet.bitqoin.cc': 1 };
   var PHRASES = [
     'QUANTUM LEAP\u2026',
-    'POST-QUANTUM\u2026',
     'FUTURE-PROOF\u2026',
+    'POST-QUANTUM\u2026',
+    'BACK TO THE FUTURE\u2026',
     'QUANTUM SHIELD\u2026',
-    'BACK TO THE FUTURE\u2026'
+    'UNHACKABLE\u2026',
+    'NEXT-GEN WALLET\u2026',
+    'UNBREAKABLE\u2026'
   ];
-  var STORAGE_KEY = 'btq_last_phrase_idx';
-  var FX_DELAY_MS = 0;
-  var CHAR_MS = 25;
+  var CYCLE_NEXT_KEY = 'btq_p_next';
+  var CYCLE_CUR_KEY = 'btq_p_cur';
+  var CYCLE_TS_KEY = 'btq_p_ts';
+  var ARRIVAL_TTL_MS = 20000;
   var SAFETY_MS = 4000;
   var overlay = null;
+  var imgEl = null;
   var ghostEl = null;
   var liveEl = null;
   var timer = null;
-  var fxTimer = null;
-  var typeTimer = null;
+  var isColdPending = false;
 
   function clearTimers() {
     if (timer) { clearTimeout(timer); timer = null; }
-    if (fxTimer) { clearTimeout(fxTimer); fxTimer = null; }
-    if (typeTimer) { clearTimeout(typeTimer); typeTimer = null; }
+  }
+
+  function readCycleVal(key) {
+    try {
+      var m = document.cookie.match(new RegExp('(?:^|; )' + key + '=([^;]*)'));
+      if (m) return decodeURIComponent(m[1]);
+    } catch (_) {}
+    try {
+      return window.localStorage.getItem(key);
+    } catch (_) {}
+    return null;
+  }
+
+  function writeCycleVal(key, val) {
+    var s = String(val);
+    try {
+      var parts = [key + '=' + encodeURIComponent(s), 'path=/', 'max-age=2592000', 'SameSite=Lax'];
+      if (/(^|\.)bitqoin\.cc$/i.test(location.hostname)) parts.push('domain=.bitqoin.cc');
+      if (location.protocol === 'https:') parts.push('Secure');
+      document.cookie = parts.join('; ');
+    } catch (_) {}
+    try {
+      window.localStorage.setItem(key, s);
+    } catch (_) {}
+  }
+
+  function pickPhrase(isArrival) {
+    var len = PHRASES.length;
+    var now = Date.now();
+    if (isArrival) {
+      var ts = parseInt(readCycleVal(CYCLE_TS_KEY) || '0', 10);
+      var cur = parseInt(readCycleVal(CYCLE_CUR_KEY) || '-1', 10);
+      if (cur >= 0 && cur < len && ts > 0 && now - ts < ARRIVAL_TTL_MS && now >= ts - 2000) {
+        return PHRASES[cur];
+      }
+    }
+    var next = parseInt(readCycleVal(CYCLE_NEXT_KEY) || '0', 10);
+    if (isNaN(next) || next < 0 || next >= len) next = 0;
+    writeCycleVal(CYCLE_CUR_KEY, next);
+    writeCycleVal(CYCLE_TS_KEY, now);
+    writeCycleVal(CYCLE_NEXT_KEY, (next + 1) % len);
+    return PHRASES[next];
+  }
+
+  function whenLogoReady(node, cb) {
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      cb();
+    }
+    if (!node) {
+      finish();
+      return;
+    }
+    if (node.complete && node.naturalWidth > 0) {
+      if (typeof node.decode === 'function') {
+        node.decode().then(finish, finish);
+      } else {
+        finish();
+      }
+      return;
+    }
+    node.addEventListener('load', function () {
+      if (typeof node.decode === 'function') {
+        node.decode().then(finish, finish);
+      } else {
+        finish();
+      }
+    }, { once: true });
+    node.addEventListener('error', finish, { once: true });
   }
 
   function ensureOverlay() {
@@ -32,9 +105,9 @@
     var existing = document.getElementById('btq-app-transition');
     if (existing) {
       overlay = existing;
+      imgEl = existing.querySelector('.btq-boot-mark');
       ghostEl = existing.querySelector('.btq-type-ghost-text');
       liveEl = existing.querySelector('.btq-type-live-text');
-      root.classList.add('btq-ov-mounted');
       return overlay;
     }
 
@@ -53,7 +126,8 @@
     img.src = '/logo.png?v=3';
     img.className = 'btq-boot-mark';
     img.alt = 'Bitqoin';
-    img.decoding = 'async';
+    img.decoding = 'sync';
+    img.loading = 'eager';
 
     var box = document.createElement('div');
     box.className = 'btq-type-box';
@@ -86,32 +160,18 @@
     document.body.appendChild(ov);
 
     overlay = ov;
-    root.classList.add('btq-ov-mounted');
+    imgEl = img;
     return overlay;
   }
 
-  function pickPhrase() {
-    var last = -1;
-    try {
-      var raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw !== null) last = parseInt(raw, 10);
-    } catch (_) {}
-    var idx = Math.floor(Math.random() * PHRASES.length);
-    if (PHRASES.length > 1 && idx === last) {
-      idx = (idx + 1 + Math.floor(Math.random() * (PHRASES.length - 1))) % PHRASES.length;
-    }
-    try {
-      window.localStorage.setItem(STORAGE_KEY, String(idx));
-    } catch (_) {}
-    return PHRASES[idx];
-  }
-
-  function runTyping(phrase) {
-    if (!liveEl) return;
-    liveEl.textContent = phrase;
+  function applyPhrase(ov, phrase) {
+    if (ghostEl) ghostEl.textContent = phrase;
+    if (liveEl) liveEl.textContent = phrase;
+    ov.setAttribute('aria-hidden', 'false');
   }
 
   function hide() {
+    isColdPending = false;
     clearTimers();
     root.classList.add('btq-ready');
     var ov = overlay || document.getElementById('btq-app-transition');
@@ -121,7 +181,8 @@
     }
   }
 
-  function show(fixedPhrase) {
+  function show() {
+    isColdPending = false;
     clearTimers();
     var ov = ensureOverlay();
     if (!ov) {
@@ -129,23 +190,11 @@
       timer = window.setTimeout(hide, SAFETY_MS);
       return;
     }
-    var phrase = fixedPhrase || pickPhrase();
-    if (ghostEl) ghostEl.textContent = phrase;
-    if (liveEl) liveEl.textContent = '';
-    ov.classList.remove('fx-on');
+    applyPhrase(ov, pickPhrase(false));
     ov.classList.add('is-active');
-    ov.setAttribute('aria-hidden', 'false');
+    ov.classList.add('fx-on');
+    root.classList.add('btq-ov-mounted');
     void ov.offsetWidth;
-    if (FX_DELAY_MS > 0) {
-      fxTimer = window.setTimeout(function () {
-        fxTimer = null;
-        ov.classList.add('fx-on');
-        runTyping(phrase);
-      }, FX_DELAY_MS);
-    } else {
-      ov.classList.add('fx-on');
-      runTyping(phrase);
-    }
     timer = window.setTimeout(hide, SAFETY_MS);
   }
 
@@ -153,7 +202,15 @@
     if (root.classList.contains('btq-ready')) return;
     var ov = ensureOverlay();
     if (!ov || root.classList.contains('btq-ready')) return;
-    show(PHRASES[0]);
+    isColdPending = true;
+    applyPhrase(ov, pickPhrase(true));
+    whenLogoReady(imgEl, function () {
+      if (!isColdPending || root.classList.contains('btq-ready')) return;
+      isColdPending = false;
+      ov.classList.add('is-active');
+      ov.classList.add('fx-on');
+      root.classList.add('btq-ov-mounted');
+    });
   }
 
   function dismissWhenReady() {
@@ -176,7 +233,6 @@
   }
 
   window.addEventListener('pageshow', hide);
-  window.addEventListener('pagehide', hide);
 
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
