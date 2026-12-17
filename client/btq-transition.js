@@ -10,7 +10,7 @@
     'BACK TO THE FUTURE\u2026'
   ];
   var STORAGE_KEY = 'btq_last_phrase_idx';
-  var FX_DELAY_MS = 650;
+  var FX_DELAY_MS = 0;
   var CHAR_MS = 25;
   var SAFETY_MS = 4000;
   var overlay = null;
@@ -155,11 +155,16 @@
     ov.classList.add('is-active');
     ov.setAttribute('aria-hidden', 'false');
     void ov.offsetWidth;
-    fxTimer = window.setTimeout(function () {
-      fxTimer = null;
+    if (FX_DELAY_MS > 0) {
+      fxTimer = window.setTimeout(function () {
+        fxTimer = null;
+        ov.classList.add('fx-on');
+        runTyping(phrase);
+      }, FX_DELAY_MS);
+    } else {
       ov.classList.add('fx-on');
       runTyping(phrase);
-    }, FX_DELAY_MS);
+    }
     timer = window.setTimeout(hide, SAFETY_MS);
   }
 
