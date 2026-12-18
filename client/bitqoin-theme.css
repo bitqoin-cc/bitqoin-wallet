@@ -1118,16 +1118,17 @@ pre,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   color: #b4bece;
+  text-decoration: none;
   cursor: pointer;
   transition: color 160ms ease, filter 160ms ease;
   user-select: none;
 }
 .btq-ft-btn svg {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   stroke: currentColor;
   fill: none;
   stroke-width: 1.75;
