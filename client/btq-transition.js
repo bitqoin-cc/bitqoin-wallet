@@ -2,16 +2,7 @@
 (function () {
   var root = document.documentElement;
   var HOSTS = { 'bitqoin.cc': 1, 'explorer.bitqoin.cc': 1, 'wallet.bitqoin.cc': 1 };
-  var PHRASES = [
-    'QUANTUM LEAP',
-    'FUTURE-PROOF',
-    'POST-QUANTUM',
-    'BACK TO THE FUTURE',
-    'QUANTUM SHIELD',
-    'UNHACKABLE',
-    'NEXT-GEN WALLET',
-    'UNBREAKABLE'
-  ];
+  var PHRASES = ['QUANTUM LEAP'];
   var CYCLE_NEXT_KEY = 'btq_p_next';
   var CYCLE_CUR_KEY = 'btq_p_cur';
   var CYCLE_TS_KEY = 'btq_p_ts';

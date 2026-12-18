@@ -205,7 +205,7 @@ pre,
   grid-template-columns: repeat(4, 1fr);
   background: #000000;
   border-top: 1px solid var(--btq-border);
-  padding: 4px env(safe-area-inset-right) max(10px, env(safe-area-inset-bottom)) env(safe-area-inset-left);
+  padding: 4px env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
 .btq-mobile-tab {
