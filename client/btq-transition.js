@@ -3,14 +3,14 @@
   var root = document.documentElement;
   var HOSTS = { 'bitqoin.cc': 1, 'explorer.bitqoin.cc': 1, 'wallet.bitqoin.cc': 1 };
   var PHRASES = [
-    'QUANTUM LEAP\u2026',
-    'FUTURE-PROOF\u2026',
-    'POST-QUANTUM\u2026',
-    'BACK TO THE FUTURE\u2026',
-    'QUANTUM SHIELD\u2026',
-    'UNHACKABLE\u2026',
-    'NEXT-GEN WALLET\u2026',
-    'UNBREAKABLE\u2026'
+    'QUANTUM LEAP',
+    'FUTURE-PROOF',
+    'POST-QUANTUM',
+    'BACK TO THE FUTURE',
+    'QUANTUM SHIELD',
+    'UNHACKABLE',
+    'NEXT-GEN WALLET',
+    'UNBREAKABLE'
   ];
   var CYCLE_NEXT_KEY = 'btq_p_next';
   var CYCLE_CUR_KEY = 'btq_p_cur';
