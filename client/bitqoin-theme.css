@@ -1188,3 +1188,11 @@ pre,
 #btq-ft-notice:checked ~ .btq-ft-dock .btq-ft-btn::after {
   opacity: 0 !important;
 }
+
+/* Hide lower-left desktop sidebar network & status blocks covered by fixed footer (DOM intact, zero JS) */
+@media (min-width: 768px) {
+  .wallet-sidebar .wallet-network,
+  .wallet-sidebar .wallet-connection {
+    display: none !important;
+  }
+}
