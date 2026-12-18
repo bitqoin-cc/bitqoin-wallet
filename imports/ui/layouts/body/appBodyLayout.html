@@ -238,40 +238,68 @@
       <!-- Minimal Desktop Footer (matches bitqoin.cc) -->
       <footer class="btq-desktop-footer" aria-label="Verification and Navigation">
         <div class="btq-desktop-footer-inner">
-          <nav class="btq-footer-row" aria-label="Ecosystem Navigation">
-            <a href="https://bitqoin.cc/#token" class="btq-footer-link">BTQ</a>
-            <span class="btq-footer-sep" aria-hidden="true">·</span>
-            <a href="https://bitqoin.cc/#docs" class="btq-footer-link">Docs</a>
-            <span class="btq-footer-sep" aria-hidden="true">·</span>
-            <a href="https://bitqoin.cc/#faq" class="btq-footer-link">FAQ</a>
-            <span class="btq-footer-sep" aria-hidden="true">·</span>
-            <a href="https://bitqoin.cc/#news" class="btq-footer-link">News</a>
-            <span class="btq-footer-sep" aria-hidden="true">·</span>
-            <a href="https://bitqoin.cc/#about" class="btq-footer-link">About</a>
-            <span class="btq-footer-sep" aria-hidden="true">·</span>
-            <a href="https://bitqoin.cc/#contact" class="btq-footer-link">Contact</a>
-            <span class="btq-footer-sep" aria-hidden="true">·</span>
-            <a href="https://github.com/bitqoin-cc" target="_blank" rel="noopener noreferrer" class="btq-footer-github" aria-label="GitHub" title="GitHub">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
-              </svg>
-            </a>
-          </nav>
+          <input class="btq-ft-radio" type="radio" name="btq-ft-tab" id="btq-ft-none" checked />
+          <input class="btq-ft-radio" type="radio" name="btq-ft-tab" id="btq-ft-info" />
+          <input class="btq-ft-radio" type="radio" name="btq-ft-tab" id="btq-ft-token" />
+          <input class="btq-ft-radio" type="radio" name="btq-ft-tab" id="btq-ft-notice" />
 
-          <div class="btq-footer-token-row" aria-label="Official Bitqoin Token ID">
-            <span>Asset ID</span>
-            <a href="https://explorer.bitqoin.cc" class="btq-footer-token-id" title="View BTQ Token on Bitqoin Explorer">359d31…bf7640</a>
-            <button
-              type="button"
-              class="btq-footer-copy-btn"
-              aria-label="Copy full Bitqoin Token ID"
-              onclick="navigator.clipboard.writeText('359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640');var b=this;b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy';},1800);"
-            >Copy</button>
+          <div class="btq-ft-panels">
+            <div class="btq-ft-panel btq-ft-panel--info">
+              <nav class="btq-footer-row" aria-label="Ecosystem Navigation">
+                <a href="https://bitqoin.cc/#token" class="btq-footer-link">BTQ</a>
+                <span class="btq-footer-sep" aria-hidden="true">·</span>
+                <a href="https://bitqoin.cc/#docs" class="btq-footer-link">Docs</a>
+                <span class="btq-footer-sep" aria-hidden="true">·</span>
+                <a href="https://bitqoin.cc/#faq" class="btq-footer-link">FAQ</a>
+                <span class="btq-footer-sep" aria-hidden="true">·</span>
+                <a href="https://bitqoin.cc/#news" class="btq-footer-link">News</a>
+                <span class="btq-footer-sep" aria-hidden="true">·</span>
+                <a href="https://bitqoin.cc/#about" class="btq-footer-link">About</a>
+                <span class="btq-footer-sep" aria-hidden="true">·</span>
+                <a href="https://bitqoin.cc/#contact" class="btq-footer-link">Contact</a>
+                <span class="btq-footer-sep" aria-hidden="true">·</span>
+                <a href="https://github.com/bitqoin-cc" target="_blank" rel="noopener noreferrer" class="btq-footer-github" aria-label="GitHub" title="GitHub">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                  </svg>
+                </a>
+              </nav>
+            </div>
+
+            <div class="btq-ft-panel btq-ft-panel--token">
+              <div class="btq-footer-token-row" aria-label="Official Bitqoin Token ID">
+                <span>Asset ID</span>
+                <a href="https://explorer.bitqoin.cc" class="btq-footer-token-id" title="View BTQ Token on Bitqoin Explorer">359d31…bf7640</a>
+                <button
+                  type="button"
+                  class="btq-footer-copy-btn"
+                  aria-label="Copy full Bitqoin Token ID"
+                  onclick="navigator.clipboard.writeText('359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640');var b=this;b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy';},1800);"
+                >Copy</button>
+              </div>
+            </div>
+
+            <div class="btq-ft-panel btq-ft-panel--notice">
+              <p class="btq-footer-notice">
+                Official Bitqoin (BTQ) runs exclusively on Quantum Resistant Ledger Mainnet (valid addresses start with <code>Q</code>).
+              </p>
+            </div>
           </div>
 
-          <p class="btq-footer-notice">
-            Official Bitqoin (BTQ) runs exclusively on Quantum Resistant Ledger Mainnet (valid addresses start with <code>Q</code>).
-          </p>
+          <div class="btq-ft-dock" role="toolbar" aria-label="Footer Information">
+            <div class="btq-ft-slot btq-ft-slot--info">
+              <label class="btq-ft-btn" for="btq-ft-info" data-tip="Info &amp; Links" aria-label="Info and Links"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25" /><line x1="12" y1="11" x2="12" y2="16" /><circle cx="12" cy="8" r="0.65" fill="currentColor" stroke="none" /></svg></label>
+              <label class="btq-ft-close" for="btq-ft-none" aria-label="Close Info and Links"></label>
+            </div>
+            <div class="btq-ft-slot btq-ft-slot--token">
+              <label class="btq-ft-btn" for="btq-ft-token" data-tip="Asset ID" aria-label="Official Asset ID"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 15V11a7.5 7.5 0 0 1 15 0v3.2" /><path d="M7.6 18.4c.5-1.8.65-4 .65-7.4a3.75 3.75 0 0 1 7.5 0c0 2.9-.2 5.2-.9 7.2" /><path d="M12 11c0 3.6-.1 6.4-.7 8.8" /></svg></label>
+              <label class="btq-ft-close" for="btq-ft-none" aria-label="Close Asset ID"></label>
+            </div>
+            <div class="btq-ft-slot btq-ft-slot--notice">
+              <label class="btq-ft-btn" for="btq-ft-notice" data-tip="Mainnet Notice" aria-label="Mainnet Address Notice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 4.36 2.82 17.5a1.85 1.85 0 0 0 1.61 2.75h15.14a1.85 1.85 0 0 0 1.61-2.75L13.71 4.36a1.95 1.95 0 0 0-3.42 0Z" /><line x1="12" y1="9.5" x2="12" y2="13.75" /><circle cx="12" cy="16.65" r="0.65" fill="currentColor" stroke="none" /></svg></label>
+              <label class="btq-ft-close" for="btq-ft-none" aria-label="Close Mainnet Notice"></label>
+            </div>
+          </div>
         </div>
       </footer>
 

@@ -788,19 +788,19 @@ pre,
     max-width: none !important;
     margin: 0 !important;
     z-index: 50 !important;
-    height: 135px !important;
-    min-height: 135px !important;
+    height: 92px !important;
+    min-height: 92px !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: center !important;
+    justify-content: flex-end !important;
     background-color: #000000 !important;
     border-top: none !important;
     box-shadow: none !important;
-    padding: 6px 32px !important;
+    padding: 0 32px 12px !important;
   }
 
   .wallet-main {
-    padding-bottom: 155px !important;
+    padding-bottom: 112px !important;
   }
 }
 
@@ -1068,4 +1068,122 @@ pre,
     display: inline-flex;
     margin-left: 0;
   }
+}
+
+/* === BTQ ZERO-JS 3-ICON DESKTOP FOOTER === */
+
+@keyframes btqFtFade {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.btq-ft-radio {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.btq-ft-panels {
+  width: 100%;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btq-ft-panel {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  animation: btqFtFade 160ms ease;
+}
+#btq-ft-info:checked ~ .btq-ft-panels .btq-ft-panel--info,
+#btq-ft-token:checked ~ .btq-ft-panels .btq-ft-panel--token,
+#btq-ft-notice:checked ~ .btq-ft-panels .btq-ft-panel--notice {
+  display: flex;
+}
+.btq-ft-dock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.btq-ft-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btq-ft-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: #b4bece;
+  cursor: pointer;
+  transition: color 160ms ease, filter 160ms ease;
+  user-select: none;
+}
+.btq-ft-btn svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}
+.btq-ft-btn:hover {
+  color: #ffffff;
+}
+.btq-ft-btn::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%) translateY(2px);
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: #0a0d12;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #b4bece;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease, transform 140ms ease;
+  z-index: 60;
+}
+.btq-ft-btn:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.btq-ft-close {
+  display: none;
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+#btq-ft-info:checked ~ .btq-ft-dock .btq-ft-slot--info .btq-ft-btn,
+#btq-ft-token:checked ~ .btq-ft-dock .btq-ft-slot--token .btq-ft-btn,
+#btq-ft-notice:checked ~ .btq-ft-dock .btq-ft-slot--notice .btq-ft-btn {
+  color: #00f0ff;
+  filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.38));
+}
+#btq-ft-info:checked ~ .btq-ft-dock .btq-ft-slot--info .btq-ft-close,
+#btq-ft-token:checked ~ .btq-ft-dock .btq-ft-slot--token .btq-ft-close,
+#btq-ft-notice:checked ~ .btq-ft-dock .btq-ft-slot--notice .btq-ft-close {
+  display: block;
+}
+#btq-ft-info:checked ~ .btq-ft-dock .btq-ft-btn::after,
+#btq-ft-token:checked ~ .btq-ft-dock .btq-ft-btn::after,
+#btq-ft-notice:checked ~ .btq-ft-dock .btq-ft-btn::after {
+  opacity: 0 !important;
 }
