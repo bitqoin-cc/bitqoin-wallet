@@ -247,3 +247,14 @@
     show(u.hostname.toLowerCase() === 'wallet.bitqoin.cc');
   });
 })();
+
+/* btq-unified-mobile-menu-close */
+if (typeof document !== "undefined" && !window.__btqMenuCloseBound) {
+  window.__btqMenuCloseBound = true;
+  document.addEventListener("click", function (e) {
+    var link = e.target && e.target.closest ? e.target.closest(".btq-unified-menu-drawer a[href^='/']") : null;
+    if (!link) return;
+    var details = link.closest("details.btq-unified-mobile-menu");
+    if (details) details.removeAttribute("open");
+  });
+}
