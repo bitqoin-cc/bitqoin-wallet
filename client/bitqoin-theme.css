@@ -1184,10 +1184,62 @@ pre,
   display: block;
 }
 #btq-ft-info:checked ~ .btq-ft-dock .btq-ft-btn::after,
-#btq-ft-token:checked ~ .btq-ft-dock .btq-ft-btn::after,
-#btq-ft-notice:checked ~ .btq-ft-dock .btq-ft-btn::after {
+#btq-ft-token:checked ~ .btq-ft-dock .btq-ft-btn::after {
   opacity: 0 !important;
 }
+/* Option 3 HUD corner-bracket lock-on & pure white panel text */
+@keyframes btqBracketLeft {
+  0% { opacity: 0; transform: translateX(-20px); filter: drop-shadow(0 0 0 rgba(0, 240, 255, 0)); }
+  65% { opacity: 1; filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.55)); }
+  100% { opacity: 0.82; transform: translateX(0); filter: drop-shadow(0 0 3px rgba(0, 240, 255, 0.25)); }
+}
+@keyframes btqBracketRight {
+  0% { opacity: 0; transform: translateX(20px); filter: drop-shadow(0 0 0 rgba(0, 240, 255, 0)); }
+  65% { opacity: 1; filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.55)); }
+  100% { opacity: 0.82; transform: translateX(0); filter: drop-shadow(0 0 3px rgba(0, 240, 255, 0.25)); }
+}
+@keyframes btqFtContentIn {
+  0% { opacity: 0; transform: translateY(3px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.btq-ft-panel { position: relative; padding: 3px 16px; max-width: 100%; animation: none; }
+.btq-ft-panel::before, .btq-ft-panel::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 7px; pointer-events: none;
+  border-top: 1.5px solid #00f0ff; border-bottom: 1.5px solid #00f0ff;
+}
+.btq-ft-panel::before { left: 0; border-left: 1.5px solid #00f0ff; animation: btqBracketLeft 500ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.btq-ft-panel::after { right: 0; border-right: 1.5px solid #00f0ff; animation: btqBracketRight 500ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.btq-ft-panel > * { animation: btqFtContentIn 340ms ease 110ms both; }
+.btq-ft-panel--token { flex-direction: column; gap: 3px; }
+.btq-ft-panel--info .footer-row--nav, .btq-ft-panel--info .btq-footer-row {
+  flex-wrap: nowrap; white-space: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none;
+}
+.btq-ft-panel--info .desktop-nav-link, .btq-ft-panel--info .btq-footer-link {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-transform: uppercase; letter-spacing: 0.12em; color: #ffffff; text-decoration: none; border-bottom: none;
+  transition: color 180ms ease, text-shadow 180ms ease;
+}
+.btq-ft-panel--info .desktop-nav-link:hover, .btq-ft-panel--info .desktop-nav-link.active, .btq-ft-panel--info .btq-footer-link:hover {
+  color: #00f0ff; text-shadow: 0 0 10px rgba(0, 240, 255, 0.45); text-decoration: none; border-bottom: none;
+}
+.btq-ft-panel .footer-sep, .btq-ft-panel .btq-footer-sep { color: rgba(0, 240, 255, 0.45); }
+.btq-ft-panel--token .footer-token-row, .btq-ft-panel--token .btq-footer-token-row,
+.btq-ft-panel--token .footer-notice, .btq-ft-panel--token .btq-footer-notice {
+  color: #ffffff; white-space: nowrap; flex-wrap: nowrap; margin: 0;
+}
+.btq-ft-panel--token .footer-token-id, .btq-ft-panel--token .btq-footer-token-id,
+.btq-ft-panel--token .footer-notice-link, .btq-ft-panel--token .footer-link {
+  color: #ffffff; text-decoration: none; transition: color 180ms ease, text-shadow 180ms ease;
+}
+.btq-ft-panel--token .footer-token-id:hover, .btq-ft-panel--token .btq-footer-token-id:hover,
+.btq-ft-panel--token .footer-notice-link:hover, .btq-ft-panel--token .footer-link:hover {
+  color: #00f0ff; text-shadow: 0 0 10px rgba(0, 240, 255, 0.45);
+}
+.btq-ft-panel--token code { color: #00f0ff; }
+@media (prefers-reduced-motion: reduce) {
+  .btq-ft-panel::before, .btq-ft-panel::after, .btq-ft-panel > * { animation: none; }
+}
+
 
 /* Hide lower-left desktop sidebar network & status blocks covered by fixed footer (DOM intact, zero JS) */
 @media (min-width: 768px) {
