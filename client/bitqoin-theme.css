@@ -1256,11 +1256,20 @@ pre,
 .btq-unified-mobile-menu { position: relative; }
 .btq-unified-mobile-menu > summary { list-style: none; cursor: pointer; }
 .btq-unified-mobile-menu > summary::-webkit-details-marker { display: none; }
-.btq-unified-menu-backdrop {
+.btq-unified-mobile-menu[open] > summary::before {
+  content: "";
   position: fixed;
   inset: 0;
   z-index: 60;
   background: rgba(0, 0, 0, 0.55);
+  cursor: default;
+}
+.btq-unified-mobile-menu > summary > svg {
+  position: relative;
+  z-index: 62;
+}
+.btq-unified-menu-backdrop {
+  display: none;
 }
 .btq-unified-menu-drawer {
   position: absolute;
