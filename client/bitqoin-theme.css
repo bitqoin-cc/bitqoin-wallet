@@ -912,7 +912,7 @@ pre,
   }
 }
 
-/* === BTQ SIDEBAR: NEON GOLD GET BTQ & LIVE EXPLORER DOT === */
+/* === BTQ SIDEBAR: NEON PINK GET BTQ & LIVE EXPLORER DOT === */
 .btq-get-btq-item {
   margin-top: 10px !important;
   padding-top: 10px !important;
@@ -920,14 +920,14 @@ pre,
 }
 
 .btq-get-btq-link {
-  color: #FFD700 !important;
-  text-shadow: 0 0 10px rgba(255, 215, 0, 0.42) !important;
+  color: #ff2a85 !important;
+  text-shadow: 0 0 10px rgba(255, 42, 133, 0.45) !important;
   transition: color 0.18s ease, text-shadow 0.18s ease !important;
 }
 
 .btq-get-btq-link:hover {
-  color: #FFE44D !important;
-  text-shadow: 0 0 16px rgba(255, 215, 0, 0.72) !important;
+  color: #ff5ca3 !important;
+  text-shadow: 0 0 16px rgba(255, 42, 133, 0.75) !important;
 }
 
 .btq-live-dot {
