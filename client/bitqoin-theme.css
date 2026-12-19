@@ -919,15 +919,15 @@ pre,
   border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
-.btq-get-btq-link {
+.btq-get-btq-link svg {
   color: #ff77e9 !important;
-  text-shadow: 0 0 10px rgba(255, 119, 233, 0.45) !important;
-  transition: color 0.18s ease, text-shadow 0.18s ease !important;
+  filter: drop-shadow(0 0 8px rgba(255, 119, 233, 0.5)) !important;
+  transition: color 0.18s ease, filter 0.18s ease !important;
 }
 
-.btq-get-btq-link:hover {
+.btq-get-btq-link:hover svg {
   color: #ffa3f0 !important;
-  text-shadow: 0 0 16px rgba(255, 119, 233, 0.75) !important;
+  filter: drop-shadow(0 0 12px rgba(255, 119, 233, 0.8)) !important;
 }
 
 .btq-live-dot {
@@ -1216,7 +1216,7 @@ pre,
 }
 .btq-ft-panel--info .desktop-nav-link, .btq-ft-panel--info .btq-footer-link {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  text-transform: uppercase; letter-spacing: 0.12em; color: #ffffff; text-decoration: none; border-bottom: none;
+  text-transform: uppercase; letter-spacing: 0.12em; color: #b4bece; text-decoration: none; border-bottom: none;
   transition: color 180ms ease, text-shadow 180ms ease;
 }
 .btq-ft-panel--info .desktop-nav-link:hover, .btq-ft-panel--info .desktop-nav-link.active, .btq-ft-panel--info .btq-footer-link:hover {
@@ -1225,11 +1225,11 @@ pre,
 .btq-ft-panel .footer-sep, .btq-ft-panel .btq-footer-sep { color: rgba(0, 240, 255, 0.45); }
 .btq-ft-panel--token .footer-token-row, .btq-ft-panel--token .btq-footer-token-row,
 .btq-ft-panel--token .footer-notice, .btq-ft-panel--token .btq-footer-notice {
-  color: #ffffff; white-space: nowrap; flex-wrap: nowrap; margin: 0;
+  color: #b4bece; white-space: nowrap; flex-wrap: nowrap; margin: 0; text-transform: none; letter-spacing: 0.02em;
 }
 .btq-ft-panel--token .footer-token-id, .btq-ft-panel--token .btq-footer-token-id,
 .btq-ft-panel--token .footer-notice-link, .btq-ft-panel--token .footer-link {
-  color: #ffffff; text-decoration: none; transition: color 180ms ease, text-shadow 180ms ease;
+  color: #b4bece; text-decoration: none; text-transform: none; transition: color 180ms ease, text-shadow 180ms ease;
 }
 .btq-ft-panel--token .footer-token-id:hover, .btq-ft-panel--token .btq-footer-token-id:hover,
 .btq-ft-panel--token .footer-notice-link:hover, .btq-ft-panel--token .footer-link:hover {
