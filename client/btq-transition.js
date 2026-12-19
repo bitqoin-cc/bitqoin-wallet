@@ -2,7 +2,7 @@
 (function () {
   var root = document.documentElement;
   var HOSTS = { 'bitqoin.cc': 1, 'explorer.bitqoin.cc': 1, 'wallet.bitqoin.cc': 1 };
-  var PHRASES = ['QUANTUM LEAP'];
+  var PHRASES = ['Accessing wallet…'];
   var CYCLE_NEXT_KEY = 'btq_p_next';
   var CYCLE_CUR_KEY = 'btq_p_cur';
   var CYCLE_TS_KEY = 'btq_p_ts';
