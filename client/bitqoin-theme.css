@@ -1309,3 +1309,27 @@ pre,
   margin: 4px 8px;
   background: rgba(255, 255, 255, 0.1);
 }
+
+
+/* Force Wallet mobile header: logo left, unified gear right */
+.wallet-mobile-bar,
+.btq-mobile-header {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+.wallet-mobile-bar > .flex-1,
+.btq-mobile-header > .flex-1 {
+  order: 1 !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  justify-content: flex-start !important;
+}
+.wallet-mobile-bar > .flex-none,
+.btq-mobile-header > .flex-none {
+  order: 2 !important;
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+}
