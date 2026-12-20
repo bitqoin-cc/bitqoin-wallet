@@ -1122,7 +1122,7 @@ pre,
   justify-content: center;
   width: 44px;
   height: 44px;
-  color: #b4bece;
+  color: #ffffff;
   text-decoration: none;
   cursor: pointer;
   transition: color 160ms ease, filter 160ms ease;
@@ -1151,7 +1151,7 @@ pre,
   border-radius: 3px;
   background: #0a0d12;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #b4bece;
+  color: #ffffff;
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 10px;
   font-weight: 500;
@@ -1320,3 +1320,6 @@ pre,
   margin: 4px 8px;
   background: rgba(255, 255, 255, 0.1);
 }
+
+.btq-ft-btn { flex-direction: column; gap: 2px; }
+.btq-ft-label { font-size: 10px; line-height: 1.1; color: currentColor; }
