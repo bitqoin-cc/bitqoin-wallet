@@ -1379,3 +1379,10 @@ pre,
     display: none !important;
   }
 }
+
+/* Clear fixed 64px mobile header on wallet status card (<768px) */
+@media (max-width: 767px) {
+  .wallet-status-wrap {
+    padding-top: 76px !important;
+  }
+}
