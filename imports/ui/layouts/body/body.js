@@ -218,6 +218,26 @@ Template.appBody.onDestroyed(function onDestroyed() {
 })
 
 Template.appBody.events({
+  'click .btq-unified-menu-backdrop'(event) {
+    const parent = event.currentTarget && event.currentTarget.parentElement;
+    if (parent) {
+      parent.removeAttribute('open');
+    }
+  },
+  'click .btq-footer-copy-btn'(event) {
+    const btn = event.currentTarget;
+    const text = (btn && btn.getAttribute('data-copy-text')) || '';
+    if (text && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+    if (btn) {
+      const prev = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      Meteor.setTimeout(() => {
+        btn.textContent = prev || 'Copy';
+      }, 1800);
+    }
+  },
   // The tracker grid has a cell per OTS key (4096 at tree height 12), so it is
   // only rendered while its dialog is open. Kept in the page it made every
   // restyle, such as opening the mobile drawer, slow enough to freeze phones.

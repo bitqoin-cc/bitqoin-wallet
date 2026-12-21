@@ -1356,3 +1356,11 @@ pre,
   text-align: center;
   color: currentColor;
 }
+
+/* BTQ sendReceiveTabs active cyan highlight */
+#sendReceiveTabs .tab.tab-active {
+  color: var(--btq-cyan) !important;
+  border: 1px solid var(--btq-cyan) !important;
+  background-color: rgba(0, 240, 255, 0.06) !important;
+  border-radius: 0.5rem;
+}

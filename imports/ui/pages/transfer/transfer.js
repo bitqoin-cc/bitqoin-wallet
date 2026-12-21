@@ -1291,6 +1291,17 @@ Template.appTransfer.events({
 })
 
 Template.appTransfer.helpers({
+  isCanonicalBtq(hash) {
+    return hash === "359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640";
+  },
+    canonicalBtqBalance() {
+      const tokens = Session.get("tokensHeld");
+      if (!Array.isArray(tokens)) return null;
+      const match = _.find(tokens, (t) => t && t.hash === "359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640");
+      if (!match || typeof match.balance !== "number" || !Number.isFinite(match.balance)) return null;
+      const symbol = match.symbol || "BTQ";
+      return `${match.balance} ${symbol}`;
+    },
   ownNFTs() {
     const tokens = Session.get('tokensHeld')
     let count = tokens.length

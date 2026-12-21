@@ -304,7 +304,7 @@
         <a class="tab tab-active flex-1" data-tab="send">Send</a>
         <a class="tab flex-1" data-tab="receive">Receive</a>
         <a class="tab flex-1" data-tab="tokenBalances">Tokens</a>
-        <a class="tab flex-1" data-tab="nftBalances">NFTs</a>
+        <a class="tab flex-1" data-tab="nftBalances">Bitqoin</a>
       </div>
       <div class="card-gradient transfer-tab-panel p-4 block" data-tab="send">
 
@@ -340,7 +340,7 @@
                       {{#if heldTokenIsNFT}}
                       <option value="token-{{this.hash}}-{{this.decimals}}">NFT ({{this.shortHash}})</option>
                       {{else}}
-                      <option value="token-{{this.hash}}-{{this.decimals}}">{{this.symbol}} ({{this.shortHash}})</option>
+                      <option value="token-{{this.hash}}-{{this.decimals}}">{{this.symbol}}{{#unless isCanonicalBtq this.hash}} ({{this.shortHash}}){{/unless}}</option>
                       {{/if}}
                       {{/each}}
                     </select>
@@ -845,9 +845,12 @@
       <div class="card-gradient transfer-tab-panel p-4 hidden" data-tab="nftBalances">
         <h2 class="text-lg font-semibold">
           <div class="">
-            NFTs
+            Bitqoin
           </div>
         </h2>
+        {{#if canonicalBtqBalance}}
+        <p class="text-sm opacity-80 mt-1">Balance: {{canonicalBtqBalance}}</p>
+        {{/if}}
 
       <div id="nftBalancesLoading" class="alert gap-3">
           <br /><br />
@@ -856,7 +859,7 @@
             <div class="text-lg font-semibold">
               Just a moment
             </div>
-            <p>NFTs are loading...</p>
+            <p>Bitqoin assets are loading...</p>
           </div>
         </div>
 
@@ -886,7 +889,9 @@
           </div>
           {{/each}}
           {{else}}
-            No NFTs owned
+            {{#unless canonicalBtqBalance}}
+            No Bitqoin assets owned
+            {{/unless}}
           {{/if}}
         </div>
       </div>
