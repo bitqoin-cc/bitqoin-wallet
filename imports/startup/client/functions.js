@@ -999,11 +999,21 @@ loadAddressTransactions = (a, p) => {
   })
 }
 
+const DEFAULT_TOKEN_LIST = [
+  {
+    hash: '359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640',
+    symbol: 'BTQ',
+    name: 'Bitqoin',
+  },
+]
+
 const getFromStorage = (addr) => {
-  Session.set('tokenList', [])
+  Session.set('tokenList', DEFAULT_TOKEN_LIST)
   try {
-    if (BetterStorage.fetch('tokenList')[addr].length > 0) {
-      Session.set('tokenList', BetterStorage.fetch('tokenList')[addr])
+    const storedAll = BetterStorage.fetch('tokenList')
+    const storedAddr = storedAll && storedAll[addr]
+    if (Array.isArray(storedAddr) && storedAddr.length > 0) {
+      Session.set('tokenList', storedAddr)
     }
   } catch (e) {
     return null
