@@ -1364,3 +1364,18 @@ pre,
   background-color: rgba(0, 240, 255, 0.06) !important;
   border-radius: 0.5rem;
 }
+
+/* Clear fixed mobile header (<768px) without hiding Receive/QR or modals */
+@media (max-width: 767px) {
+  .wallet-main {
+    padding-top: 64px !important;
+  }
+}
+
+/* Hide overlapping top wallet address on mobile (<768px); Receive tab retains address & QR */
+@media (max-width: 767px) {
+  .wallet-status-wrap #openWalletAddress,
+  .wallet-status-wrap .flex-1:has(#openWalletAddress) {
+    display: none !important;
+  }
+}
