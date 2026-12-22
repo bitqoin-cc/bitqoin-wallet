@@ -340,7 +340,7 @@
                       {{#if heldTokenIsNFT}}
                       <option value="token-{{this.hash}}-{{this.decimals}}">NFT ({{this.shortHash}})</option>
                       {{else}}
-                      <option value="token-{{this.hash}}-{{this.decimals}}">{{this.symbol}}{{#unless isCanonicalBtq this.hash}} ({{this.shortHash}}){{/unless}}</option>
+                      <option value="token-{{this.hash}}-{{this.decimals}}">{{#if isCanonicalBtq this.hash}}Bitqoin{{else}}{{this.symbol}} ({{this.shortHash}}){{/if}}</option>
                       {{/if}}
                       {{/each}}
                     </select>
@@ -862,7 +862,7 @@
           <div style="text-align:right;">
             <div style="font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;">Balance</div>
             <div style="font-size:19px;font-weight:700;color:#00f0ff;text-shadow:0 0 8px rgba(0,240,255,0.25);font-family:'Space Grotesk',sans-serif;">
-              {{canonicalBtqBalance}} BTQ
+              <span style="color:#00f0ff;font-weight:700;">{{canonicalBtqBalance}}</span> <span style="color:#ffffff;font-weight:500;">BTQ</span>
             </div>
           </div>
         </div>

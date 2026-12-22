@@ -1299,8 +1299,7 @@ Template.appTransfer.helpers({
       if (!Array.isArray(tokens)) return null;
       const match = _.find(tokens, (t) => t && t.hash === "359d3191aaa1f0800f78ba6bead09470736575a9dac774ff2a210d6de8bf7640");
       if (!match || typeof match.balance !== "number" || !Number.isFinite(match.balance)) return null;
-      const symbol = match.symbol || "BTQ";
-      return `${match.balance} ${symbol}`;
+      return match.balance;
     },
   ownNFTs() {
     const tokens = Session.get('tokensHeld')
