@@ -10,7 +10,7 @@ globalThis.DEFAULT_NETWORKS = [{
   id: 'mainnet',
   name: 'Mainnet',
   disabled: '',
-  explorerUrl: 'https://bitqoin.cc',
+  explorerUrl: 'https://explorer.bitqoin.cc',
   type: 'both',
   healthy: false,
   nodes: [{
@@ -43,7 +43,7 @@ globalThis.DEFAULT_NETWORKS = [{
   id: 'testnet',
   name: 'Testnet',
   disabled: '',
-  explorerUrl: 'https://bitqoin.cc',
+  explorerUrl: 'https://explorer.bitqoin.cc',
   type: 'both',
   healthy: false,
   nodes: [{
@@ -76,7 +76,7 @@ globalThis.DEFAULT_NETWORKS = [{
   id: 'localhost',
   name: 'Localhost (Desktop App Only)',
   disabled: '',
-  explorerUrl: 'https://bitqoin.cc',
+  explorerUrl: 'https://explorer.bitqoin.cc',
   type: 'desktop',
   healthy: false,
   nodes: [{

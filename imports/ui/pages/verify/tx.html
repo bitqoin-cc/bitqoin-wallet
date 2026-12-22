@@ -68,7 +68,7 @@
                 {{#if isToken}}
                   <p class="text-lg font-semibold">{{explorer.name}} ({{explorer.symbol}})</p>
                   <p class="text-sm text-base-content/50 mt-1">owned by</p>
-                  <a class="link link-primary font-mono text-sm break-all" href="{{nodeExplorerUrl}}/a/{{#if bech32}}{{explorer.owner_b32}}{{else}}{{explorer.owner_hex}}{{/if}}" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">
+                  <a class="link link-primary font-mono text-sm break-all" href="{{nodeExplorerUrl}}/explorer?address={{#if bech32}}{{explorer.owner_b32}}{{else}}{{explorer.owner_hex}}{{/if}}" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">
                     {{#if bech32}}{{explorer.owner_b32}}{{else}}{{explorer.owner_hex}}{{/if}}
                   </a>
                 {{else}}
@@ -107,7 +107,7 @@
                     {{#each explorer.initialBalances}}
                       <tr>
                         <td class="font-mono break-all">
-                          <a class="link link-primary break-all" href="{{nodeExplorerUrl}}/a/{{#if bech32}}{{this.address_b32}}{{else}}{{this.address_hex}}{{/if}}" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">
+                          <a class="link link-primary break-all" href="{{nodeExplorerUrl}}/explorer?address={{#if bech32}}{{this.address_b32}}{{else}}{{this.address_hex}}{{/if}}" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">
                             {{#if bech32}}{{this.address_b32}}{{else}}{{this.address_hex}}{{/if}}
                           </a>
                         </td>
@@ -130,7 +130,7 @@
                     <tbody>
                       <tr>
                         <td class="font-mono break-all">
-                          <a class="link link-primary break-all" href="{{nodeExplorerUrl}}/a/{{#if bech32}}{{explorer.from_b32}}{{else}}{{explorer.from_hex}}{{/if}}" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">
+                          <a class="link link-primary break-all" href="{{nodeExplorerUrl}}/explorer?address={{#if bech32}}{{explorer.from_b32}}{{else}}{{explorer.from_hex}}{{/if}}" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">
                             {{#if bech32}}{{explorer.from_b32}}{{else}}{{explorer.from_hex}}{{/if}}
                           </a>
                         </td>
@@ -225,7 +225,7 @@
                               {{#each explorer.outputs}}
                                 <tr>
                                   <td class="font-mono break-all">
-                                    <a class="link link-primary break-all" href="{{nodeExplorerUrl}}/a/{{#if bech32}}{{this.address_b32}}{{else}}{{this.address_hex}}{{/if}}" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">
+                                    <a class="link link-primary break-all" href="{{nodeExplorerUrl}}/explorer?address={{#if bech32}}{{this.address_b32}}{{else}}{{this.address_hex}}{{/if}}" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">
                                       {{#if bech32}}{{this.address_b32}}{{else}}{{this.address_hex}}{{/if}}
                                     </a>
                                   </td>
@@ -236,7 +236,7 @@
                               {{#each explorer.outputs}}
                                 <tr>
                                   <td class="font-mono break-all">
-                                    <a class="link link-primary break-all" href="{{nodeExplorerUrl}}/a/{{#if bech32}}{{this.address_b32}}{{else}}{{this.address_hex}}{{/if}}" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">
+                                    <a class="link link-primary break-all" href="{{nodeExplorerUrl}}/explorer?address={{#if bech32}}{{this.address_b32}}{{else}}{{this.address_hex}}{{/if}}" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">
                                       {{#if bech32}}{{this.address_b32}}{{else}}{{this.address_hex}}{{/if}}
                                     </a>
                                   </td>
@@ -246,7 +246,7 @@
                             {{else}}
                               <tr>
                                 <td class="font-mono break-all">
-                                  <a class="link link-primary break-all" href="{{nodeExplorerUrl}}/a/{{#if bech32}}{{explorer.to_b32}}{{else}}{{explorer.to_hex}}{{/if}}" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">
+                                  <a class="link link-primary break-all" href="{{nodeExplorerUrl}}/explorer?address={{#if bech32}}{{explorer.to_b32}}{{else}}{{explorer.to_hex}}{{/if}}" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">
                                     {{#if bech32}}{{explorer.to_b32}}{{else}}{{explorer.to_hex}}{{/if}}
                                   </a>
                                 </td>
