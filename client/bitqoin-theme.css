@@ -1394,93 +1394,91 @@ pre,
   }
 }
 
-/* === BTQ MOBILE HEADER BADGE ALIGNMENT === */
-@media (max-width: 1023px) {
-  .wallet-mobile-bar,
-  .btq-mobile-header {
-    display: flex !important;
-    align-items: center !important;
-    flex-wrap: nowrap !important;
-    gap: 8px !important;
-  }
-  .wallet-mobile-bar .wallet-brand-lockup,
-  .btq-mobile-header .wallet-brand-lockup {
-    display: inline-flex !important;
-    align-items: center !important;
-    flex: 0 1 auto !important;
-    min-width: 0 !important;
-    white-space: nowrap !important;
-  }
-  .wallet-mobile-bar .btq-hud-badge,
-  .btq-mobile-header .btq-hud-badge {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    flex: 0 0 auto !important;
-    margin-left: 6px !important;
-    margin-top: 0 !important;
-    padding: 2px 7px !important;
-    font-size: 10px !important;
-    line-height: 1.2 !important;
-    letter-spacing: 0.12em !important;
-    white-space: nowrap !important;
-    position: relative !important;
-    top: 0 !important;
-  }
-}
-
-/* === BTQ CROSS-SITE BRAND LOCKUP PARITY === */
+/* === BTQ UNIFIED BRAND LOCKUP PARITY === */
 .wallet-sidebar-brand,
-.wallet-mobile-bar,
-.btq-mobile-header {
-  display: flex !important;
-  align-items: center !important;
-  flex-wrap: nowrap !important;
-  overflow: visible !important;
+.wallet-mobile-bar .brand-group,
+.btq-mobile-header .brand-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow: visible;
 }
 .wallet-brand-lockup {
-  display: inline-flex !important;
-  align-items: center !important;
-  flex: 0 0 auto !important;
-  gap: 10px !important;
-  white-space: nowrap !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  min-width: 0;
+  white-space: nowrap;
+  text-decoration: none;
 }
 .btq-anchor-logo {
-  height: 32px !important;
-  width: auto !important;
-  flex: 0 0 auto !important;
+  height: 34px;
+  max-height: 34px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  flex: 0 0 auto;
 }
 .btq-anchor-wordmark {
-  font-size: 18px !important;
-  line-height: 1 !important;
-  white-space: nowrap !important;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #ffffff;
+  font-size: 18px;
+  white-space: nowrap;
 }
-.wallet-sidebar .btq-hud-badge,
-.wallet-mobile-bar .btq-hud-badge,
-.btq-mobile-header .btq-hud-badge {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  flex: 0 0 auto !important;
-  margin-left: 10px !important;
-  margin-top: 0 !important;
-  top: 0 !important;
-  padding: 2px 9px !important;
-  font-size: 11px !important;
-  line-height: 1.25 !important;
-  letter-spacing: 0.14em !important;
-  white-space: nowrap !important;
-}
+.btq-hud-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 10px;
+      padding: 2px 9px;
+      font-family: "Space Grotesk", "JetBrains Mono", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #00f0ff;
+      text-shadow: 0 0 6px rgba(0, 240, 255, 0.25);
+      white-space: nowrap;
+    }
+.btq-hud-badge::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(#b4bece, #b4bece) top left / 6px 1.5px no-repeat,
+        linear-gradient(#b4bece, #b4bece) top left / 1.5px 6px no-repeat,
+        linear-gradient(#b4bece, #b4bece) top right / 6px 1.5px no-repeat,
+        linear-gradient(#b4bece, #b4bece) top right / 1.5px 6px no-repeat,
+        linear-gradient(#b4bece, #b4bece) bottom left / 6px 1.5px no-repeat,
+        linear-gradient(#b4bece, #b4bece) bottom left / 1.5px 6px no-repeat,
+        linear-gradient(#b4bece, #b4bece) bottom right / 6px 1.5px no-repeat,
+        linear-gradient(#b4bece, #b4bece) bottom right / 1.5px 6px no-repeat;
+    }
 @media (min-width: 1024px) {
   .wallet-sidebar-brand {
-    padding: 0 12px 0 16px !important;
-    gap: 6px !important;
+    padding: 0 10px 0 14px;
+    gap: 6px;
+  }
+  .wallet-sidebar .btq-anchor-logo {
+    height: 30px;
+    max-height: 30px;
+  }
+  .wallet-sidebar .btq-hud-badge {
+    margin-left: 8px;
+    padding: 2px 8px;
+    font-size: 10.5px;
   }
 }
 @media (max-width: 1023px) {
   .wallet-mobile-bar,
   .btq-mobile-header {
-    padding: 10px 14px !important;
-    gap: 6px !important;
+    padding: 10px 14px;
   }
 }
