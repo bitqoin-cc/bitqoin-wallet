@@ -1393,3 +1393,38 @@ pre,
     padding-top: 76px !important;
   }
 }
+
+/* === BTQ MOBILE HEADER BADGE ALIGNMENT === */
+@media (max-width: 1023px) {
+  .wallet-mobile-bar,
+  .btq-mobile-header {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+  }
+  .wallet-mobile-bar .wallet-brand-lockup,
+  .btq-mobile-header .wallet-brand-lockup {
+    display: inline-flex !important;
+    align-items: center !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+  }
+  .wallet-mobile-bar .btq-hud-badge,
+  .btq-mobile-header .btq-hud-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    margin-left: 6px !important;
+    margin-top: 0 !important;
+    padding: 2px 7px !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.12em !important;
+    white-space: nowrap !important;
+    position: relative !important;
+    top: 0 !important;
+  }
+}
