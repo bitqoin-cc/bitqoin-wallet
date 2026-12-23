@@ -773,13 +773,6 @@ pre,
     width: auto !important;
     flex-shrink: 0 !important;
   }
-  .wallet-sidebar .btq-hud-badge {
-    flex: 0 0 auto !important;
-    margin-left: 2px !important;
-    padding: 2px 5px !important;
-    font-size: 9px !important;
-    letter-spacing: 0.08em !important;
-  }
 }
 
 /* 3. Fixed Borderless Mobile Bottom Dock (< 768px) */
@@ -1083,17 +1076,6 @@ pre,
     linear-gradient(#b4bece, #b4bece) bottom left / 1.5px 6px no-repeat,
     linear-gradient(#b4bece, #b4bece) bottom right / 6px 1.5px no-repeat,
     linear-gradient(#b4bece, #b4bece) bottom right / 1.5px 6px no-repeat;
-}
-
-.wallet-sidebar .btq-hud-badge {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-  margin-left: 2px;
-  padding: 2px 6px;
-  font-size: 10px;
-  line-height: 1;
-  white-space: nowrap;
 }
 
 
