@@ -754,7 +754,9 @@ pre,
   .wallet-sidebar-brand {
     height: 72px !important;
     min-height: 72px !important;
-    padding: 0 16px 0 36px !important;
+    padding: 0 12px 0 18px !important;
+    gap: 8px !important;
+    justify-content: flex-start !important;
     border-bottom: none !important;
   }
 }
