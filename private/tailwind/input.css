@@ -211,12 +211,6 @@
     background-color: color-mix(in oklab, var(--color-base-100) 42%, var(--color-base-200));
   }
 
-  .wallet-sidebar-brand a {
-    width: 100%;
-    justify-content: flex-start;
-    padding-inline: 1.25rem;
-  }
-
   .wallet-brand-lockup {
     display: flex;
     align-items: center;
