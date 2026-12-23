@@ -1076,8 +1076,26 @@ pre,
 }
 
 @media (min-width: 1024px) {
+  .wallet-sidebar-brand {
+    gap: 6px !important;
+  }
+  .wallet-sidebar .wallet-brand-lockup {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+    gap: 6px !important;
+    font-size: 16px !important;
+  }
+  .wallet-sidebar .btq-anchor-logo {
+    height: 28px !important;
+  }
   .wallet-sidebar .btq-hud-badge {
-    margin-left: 4px;
+    flex: 0 0 auto !important;
+    min-width: fit-content !important;
+    margin-left: 0 !important;
+    padding: 2px 5px !important;
+    font-size: 9px !important;
+    letter-spacing: 0.1em !important;
   }
 }
 
