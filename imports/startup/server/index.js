@@ -75,6 +75,8 @@ WebApp.connectHandlers.use((req, res, next) => {
 
   res.setHeader('Content-Security-Policy', cspHeader)
   res.setHeader('Strict-Transport-Security', 'max-age=2592000; includeSubDomains')
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()')
   next()
 })
 
