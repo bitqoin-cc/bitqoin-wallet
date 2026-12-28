@@ -74,6 +74,7 @@ WebApp.connectHandlers.use((req, res, next) => {
   ].join('; ')
 
   res.setHeader('Content-Security-Policy', cspHeader)
+  res.setHeader('Strict-Transport-Security', 'max-age=2592000; includeSubDomains')
   next()
 })
 
